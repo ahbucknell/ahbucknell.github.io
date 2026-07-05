@@ -1,13 +1,19 @@
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 /* ─── Scroll reveal ───────────────────────────────────────── */
-const revealObserver = new IntersectionObserver(entries => {
-  entries.forEach(e => {
-    if (e.isIntersecting) {
-      e.target.classList.add('visible');
-      revealObserver.unobserve(e.target);
-    }
-  });
-}, { threshold: 0.12 });
-document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+if (reduceMotion) {
+  document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
+} else {
+  const revealObserver = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        revealObserver.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+}
 
 /* ─── Hero: protein interaction network canvas ────────────── */
 const canvas = document.getElementById('network-canvas');
@@ -21,12 +27,12 @@ function resize() {
 resize();
 window.addEventListener('resize', resize, { passive: true });
 
-nodes = Array.from({ length: 80 }, (_, i) => ({
+nodes = Array.from({ length: 55 }, (_, i) => ({
   x:    Math.random() * W,
   y:    Math.random() * H,
   r:    i % 5 === 0 ? Math.random() * 3 + 3 : Math.random() * 2.5 + 0.8,
-  vx:   (Math.random() - 0.5) * 0.28,
-  vy:   (Math.random() - 0.5) * 0.28,
+  vx:   (Math.random() - 0.5) * 0.16,
+  vy:   (Math.random() - 0.5) * 0.16,
   hub:  i % 5 === 0,
 }));
 
@@ -41,7 +47,7 @@ nodes = Array.from({ length: 80 }, (_, i) => ({
     if (n.y > H + 40) n.y = -40;
   });
 
-  const MAX = 140;
+  const MAX = 165;
   for (let i = 0; i < nodes.length; i++) {
     for (let j = i + 1; j < nodes.length; j++) {
       const dx   = nodes[i].x - nodes[j].x;
@@ -65,5 +71,6 @@ nodes = Array.from({ length: 80 }, (_, i) => ({
     ctx.fill();
   });
 
-  requestAnimationFrame(draw);
+  // Reduced-motion: paint a single static frame instead of animating
+  if (!reduceMotion) requestAnimationFrame(draw);
 }());
