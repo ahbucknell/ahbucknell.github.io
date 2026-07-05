@@ -42,5 +42,45 @@ mobile widths before committing. Preview: `python3 -m http.server 8000`.
 - [ ] Decide whether the homepage still needs the #cv contact section now that
       the nav no longer links to it (footer + cv page cover contact)
 
+## SEO — done this pass
+- [x] `<h1>` on every page (cv name promoted to h1; research/publications get
+      a screen-reader-only h1 via `.visually-hidden`)
+- [x] `<main>` landmark on all 4 pages
+- [x] `sitemap.xml` (4 URLs) + `robots.txt` pointing to it
+- [x] Headshot: intrinsic `width`/`height`, `loading="lazy"`, `decoding="async"`
+
+## SEO — deferred, no real copy needed (do when you get to it)
+- [ ] **(6) Fonts are render-blocking.** Google Fonts `<link rel="stylesheet">`
+      blocks first paint and pressures Largest Contentful Paint (LCP — the time
+      until the biggest above-the-fold element renders; a Core Web Vitals metric
+      Google uses for ranking). Fix by either:
+      (a) self-hosting the two woff2 families in `assets/fonts/` and dropping the
+          Google request entirely (best for privacy + speed), or
+      (b) loading the stylesheet async:
+          `<link rel="preload" as="style" href="…" onload="this.rel='stylesheet'">`
+          with a `<noscript>` fallback.
+      Preconnect + `display=swap` are already in place, so this is the last lever.
+- [ ] **(7) Dedicated OG share image.** Current cards reuse the 1:1 headshot;
+      link previews want ~1200×630. Make one card image (name + role + institution
+      on the specimen-label background) and point all `og:image`/`twitter:image`
+      at it. Also serve a resized headshot (~600px) instead of the 1456px original.
+
+## SEO — blocked on real content
+- [ ] **Real `<title>` tags** — biggest academic-SEO lever. People search your
+      NAME. Pattern: `Name — Role, Institution` (~50–60 chars); homepage leads
+      with the name. Currently lorem.
+- [ ] **Real meta `description`s** per page (currently lorem).
+- [ ] **Descriptive nav + link anchor text** (currently "Lorem", "Ipsum" — these
+      carry ranking weight; use "Research", "Publications", etc.).
+- [ ] **Expand JSON-LD Person**: real `name`, `jobTitle`, `affiliation` (+ url),
+      `knowsAbout` (research topics), correct `sameAs`.
+- [ ] Once real: make the research/publications h1s visible (they're
+      screen-reader-only now) or fold into a real page header.
+- [ ] Consider per-publication `ScholarlyArticle`/`CreativeWork` structured data.
+
+## Verify outside the repo
+- [ ] GitHub Pages: confirm apex `ahbucknell.com` 301-redirects to `www` and
+      HTTPS is enforced, so ranking signals don't split across hosts.
+
 ## Deferred (discussed, not committed to)
 - [ ] "Code / Software" page — repos/tools with one-line descriptions

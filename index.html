@@ -96,6 +96,7 @@
         <!-- STICKY NAV (sits between Hero and About; sticks once About is in view; markup injected from assets/partials/nav.html by nav.js) -->
         <nav></nav>
 
+        <main>
         <!-- ABOUT -->
         <section id="about">
             <div class="section-inner">
@@ -103,7 +104,14 @@
                 <div class="about-grid">
                     <figure class="about-photo reveal">
                         <div class="about-photo-wrap">
-                            <img src="images/headshot.jpeg" alt="Portrait photograph" />
+                            <img
+                                src="images/headshot.jpeg"
+                                alt="Portrait photograph"
+                                width="1456"
+                                height="1456"
+                                loading="lazy"
+                                decoding="async"
+                            />
                         </div>
                         <figcaption class="fig-plate">
                             <span class="fig-plate-id">fig. 01</span>
@@ -482,6 +490,7 @@
                 </div>
             </div>
         </section>
+        </main>
 
         <!-- FOOTER (markup injected from assets/partials/footer.html by nav.js) -->
         <footer></footer>
