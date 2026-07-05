@@ -1,18 +1,23 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
-
 ## What this is
 
 A static personal academic website for Angus H. Bucknell, hosted on GitHub Pages at `www.ahbucknell.com` (CNAME configured). No build system, no package manager, no CI/CD — files are served directly by GitHub Pages.
 
 ## Previewing locally
 
-Open `index.html` in a browser, or serve with any static file server:
+- Run via `python3 -m http.server 8000 &` and bump if already in use.
+- Keep it running across the session; don't restart unless it died.
+- Never open via file:// this is forbidden by Playwright MCP.
+- Kill the process at session end or on request.
 
-```bash
-python3 -m http.server 8000
-```
+### Browser checks
+- When checking/previewing, use the Playwright MCP instead of taking screenshots.
+- Do this when checking CSS/layout changes, console errors, interactive elements.
+- Always validate a final render before marking a task as done.
+
+Prefer `browser_snapshot` (accessibility tree) over screenshots — only screenshot for actual visual/pixel checks. Check each page individually, don't assume shared layout.
+
 
 ## Design
 
