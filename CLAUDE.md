@@ -2,7 +2,7 @@
 
 ## What this is
 
-A static personal academic website for Angus H. Bucknell, hosted on GitHub Pages at `www.ahbucknell.com` (CNAME configured). No build system, no package manager, no CI/CD — files are served directly by GitHub Pages.
+A static personal academic website (all body copy on this branch is placeholder Lorem ipsum), hosted on GitHub Pages at `www.ahbucknell.com` (CNAME configured). No build system, no package manager, no CI/CD — files are served directly by GitHub Pages.
 
 ## Previewing locally
 
@@ -54,7 +54,7 @@ Sections in DOM order (anchor nav is sticky, inserted between Hero and About):
 
 ## Hero animation
 
-The hero canvas (`#network-canvas`) runs a protein interaction network animation — drifting nodes (hub + regular) connected by proximity edges. Defined in `assets/js/main.js` as a self-invoking `draw()` loop using `requestAnimationFrame`.
+The hero canvas (`#network-canvas`) runs an abstract particle-network animation — drifting nodes (hub + regular) connected by proximity edges. Defined in `assets/js/main.js` as a self-invoking `draw()` loop using `requestAnimationFrame`.
 
 ## Conventions
 

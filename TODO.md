@@ -15,5 +15,5 @@
       talk accepted, etc.) on the homepage or its own page, to keep the site
       feeling current.
 - [ ] "Code / Software" — short list of repos/tools with one-line
-      descriptions, given protein design + structural bioinformatics work is
-      central. Lower priority than the CV page.
+      descriptions, given the technical/computational focus of the work.
+      Lower priority than the CV page.

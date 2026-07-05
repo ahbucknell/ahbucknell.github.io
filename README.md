@@ -1,5 +1,5 @@
 # ahbucknell.github.io
 
-Personal academic website for Angus H. Bucknell, PhD candidate at The Sainsbury Laboratory, Norwich, UK. Live at [www.ahbucknell.com](https://www.ahbucknell.com).
+Personal academic website. Live at [www.ahbucknell.com](https://www.ahbucknell.com). (Body copy on this branch is placeholder Lorem ipsum.)
 
 Static site hosted on GitHub Pages — no build step required.
