@@ -69,8 +69,10 @@ Preview: `python3 -m http.server 8000`.
       NAME. Pattern: `Name — Role, Institution` (~50–60 chars); homepage leads
       with the name. Currently lorem.
 - [ ] **Real meta `description`s** per page (currently lorem).
-- [ ] **Descriptive nav + link anchor text** (currently "Lorem", "Ipsum" — these
-      carry ranking weight; use "Research", "Publications", etc.).
+- [x] **Descriptive nav + section titles** — done 2026-07-06 for Fable review
+      setup. Nav labels (About/News/Research/Experience/Publications) + all h2
+      section titles + the visually-hidden h1s are now real, generic, and
+      biology-free. Body copy, hero, `<title>`/meta still lorem (see below).
 - [ ] **Expand JSON-LD Person**: real `name`, `jobTitle`, `affiliation` (+ url),
       `knowsAbout` (research topics), correct `sameAs`.
 - [ ] Once real: make the research/publications h1s visible (they're
