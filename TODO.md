@@ -1,15 +1,17 @@
 # TODO
 
-## Design upgrade — Phases 1–4 (see PLAN.md). Built, pending visual review.
+## Design upgrade — Phases 1–4 (see PLAN.md). Reviewed in browser 2026-07-06.
 
-Playwright MCP was not connected this session, so changes were validated by
-static checks (HTTP 200 on all pages/assets, CSS brace balance, valid JSON-LD,
-unslop scan = 0). **Still needs an eyes-on pass in a browser** at desktop +
-mobile widths before committing. Preview: `python3 -m http.server 8000`.
+Browser review done (bundled Chromium via Playwright MCP) at desktop 1440 +
+mobile 390, all sections, 0 console errors. Owner then pulled back two Phase-1
+motifs — see "Revisions" in PLAN.md. Uncommitted; ready to commit.
+Preview: `python3 -m http.server 8000`.
 
 ### Phase 1 — Identity texture & typography  ✅ built
-- [x] Graph-paper texture on light sections; ochre dot grid on dark sections
-- [x] Section numbering in labels (`[01 — …]`) across index/research/publications
+- [~] ~~Graph-paper texture on light; ochre dot grid on dark~~ — REMOVED
+      2026-07-06 (too busy). Sections now flat.
+- [~] ~~Section numbering `[01 — …]`~~ — REMOVED 2026-07-06 (off-putting).
+      Sections open directly on their `<h2>`.
 - [x] Figure-plate caption bar (`fig. 01`) under the headshot
 - [x] Hero specimen framing (corner registration ticks + mono index line)
 - [x] Canvas tuned calmer (80→55 nodes, slower drift, longer link radius)
@@ -22,10 +24,11 @@ mobile widths before committing. Preview: `python3 -m http.server 8000`.
 - [x] `:focus-visible` ochre ring + skip-to-content link on all 4 pages
 
 ### Phase 3 — Content surfaces  ✅ built (lorem placeholders)
-- [x] News/updates strip on homepage (section 02, 4 lorem items)
+- [x] News/updates strip on homepage (4 lorem items)
 - [x] "cv (pdf) ↓" highlighted action in nav → production PDF URL
-- [x] Featured-publication card on homepage list
-- [x] research.html: section numbering + wired into nav; homepage research
+- [x] Featured-publication card on homepage list (kept elevation; `[featured]`
+      flag removed 2026-07-06 — section is already selected papers)
+- [x] research.html: wired into nav; homepage research
       CTA un-hidden
 
 ### Phase 4 — Hygiene  ✅ built

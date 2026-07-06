@@ -21,6 +21,23 @@ applications. Decisions:
   Design/layout work proceeds; anything needing real copy (research.html
   rewrite, news items) is blocked until content lands.
 
+## Revisions (2026-07-06)
+
+Owner review pulled back two Phase-1 motifs as too busy / off-putting:
+
+- **Grid texture removed entirely** — graph-paper lines on light/paper
+  sections, the ochre dot grid on dark sections, and the 404 dots. Sections
+  are now flat, relying on background-colour alternation alone. (Reverses
+  Phase 1 item 1.)
+- **Section numbering removed** — the `[01 — …]` `.section-label` on every
+  panel is gone from index/publications/research (markup + CSS). Sections
+  open directly on their `<h2>`. (Reverses Phase 1 item 2.)
+- **Featured-pub `[featured]` flag removed** — the selected-papers section is
+  already "featured", so the tag was redundant. The card keeps its subtle
+  ochre elevation; its tint now runs flush to the divider (dropped the 4px
+  gap). The specimen bracket-tag motif survives on hero eyebrow, pub
+  journal/status, and experience `[tags]`.
+
 ## Phases
 
 ### Phase 1 — Identity texture & typography

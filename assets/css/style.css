@@ -14,44 +14,6 @@
   --sans:         'Work Sans', system-ui, sans-serif;
   --mono:         'IBM Plex Mono', monospace;
   --measure:      65ch;                 /* comfortable body line length */
-  --grid-minor:   rgba(22,24,26,0.028); /* graph-paper minor rule (light) */
-  --grid-major:   rgba(22,24,26,0.05);  /* graph-paper major rule (light) */
-  --grid-dark:    rgba(224,150,47,0.05);/* dot grid (dark sections) */
-}
-
-/* ─── Graph-paper texture ─────────────────────────────────────
-   Light sections read as gridded specimen paper; dark sections get a
-   barely-there ochre dot grid so the whole page feels like one sheet. */
-.grid-paper {
-  background-image:
-    linear-gradient(var(--grid-minor) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid-minor) 1px, transparent 1px),
-    linear-gradient(var(--grid-major) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid-major) 1px, transparent 1px);
-  background-size: 26px 26px, 26px 26px, 130px 130px, 130px 130px;
-  background-position: -1px -1px;
-}
-.grid-dots {
-  background-image: radial-gradient(var(--grid-dark) 1px, transparent 1.4px);
-  background-size: 26px 26px;
-  background-position: -1px -1px;
-}
-/* Applied to the real light sections (keeps their own background-color) */
-#about, #experience, #cv,
-.pub-section {
-  background-image:
-    linear-gradient(var(--grid-minor) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid-minor) 1px, transparent 1px),
-    linear-gradient(var(--grid-major) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid-major) 1px, transparent 1px);
-  background-size: 26px 26px, 26px 26px, 130px 130px, 130px 130px;
-  background-position: -1px -1px;
-}
-/* Dark sections: faint ochre dot grid */
-#hero, #research, #publications {
-  background-image: radial-gradient(var(--grid-dark) 1px, transparent 1.4px);
-  background-size: 26px 26px;
-  background-position: -1px -1px;
 }
 
 /* ─── Reset ───────────────────────────────────────────────── */
@@ -67,9 +29,9 @@ body {
 img { display: block; max-width: 100%; }
 
 /* Shared bracket-tag motif: [LABEL] */
-.hero-eyebrow::before, .section-label::before, .pub-journal::before,
+.hero-eyebrow::before, .pub-journal::before,
 .pub-status::before, .pub-badge::before, .conf-type::before { content: '['; }
-.hero-eyebrow::after, .section-label::after, .pub-journal::after,
+.hero-eyebrow::after, .pub-journal::after,
 .pub-status::after, .pub-badge::after, .conf-type::after { content: ']'; }
 a { color: inherit; text-decoration: none; }
 
@@ -202,16 +164,6 @@ nav {
 .reg-tr { top: 0; right: 0; }
 .reg-bl { bottom: 0; left: 0; }
 .reg-br { bottom: 0; right: 0; }
-.hero-index {
-  position: absolute;
-  bottom: 36px;
-  right: 80px;
-  z-index: 2;
-  font-family: var(--mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.06em;
-  color: var(--light-faint);
-}
 .hero-content {
   position: relative;
   z-index: 2;
@@ -302,21 +254,6 @@ section {
 /* Hero keeps the full viewport; content sections size to their content. */
 #hero { padding: 0; }
 .section-inner { width: 100%; max-width: 1060px; }
-.section-label {
-  display: inline-block;
-  font-family: var(--mono);
-  font-size: 0.74rem;
-  font-weight: 500;
-  letter-spacing: 0.04em;
-  color: var(--accent);
-  margin-bottom: 28px;
-}
-#research .section-label, #publications .section-label {
-  color: var(--accent-bright);
-}
-/* Catalogue-style index number inside the [label] */
-.sl-num { font-weight: 600; }
-.sl-num::after { content: ' — '; color: currentColor; opacity: 0.55; }
 h2.section-title {
   font-family: var(--sans);
   font-weight: 700;
@@ -388,7 +325,7 @@ h2.section-title {
   display: grid;
   grid-template-columns: 130px 1fr;
   gap: 24px;
-  padding: 18px 0;
+  padding: 22px 0;
   border-top: 1px solid var(--border);
   align-items: baseline;
 }
@@ -404,17 +341,6 @@ h2.section-title {
 .news-body a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--border); transition: text-decoration-color 0.15s, color 0.15s; }
 .news-body a:hover { color: var(--accent); text-decoration-color: var(--accent); }
 
-/* Apply the light graph-paper texture to the news section too */
-#news {
-  background-image:
-    linear-gradient(var(--grid-minor) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid-minor) 1px, transparent 1px),
-    linear-gradient(var(--grid-major) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid-major) 1px, transparent 1px);
-  background-size: 26px 26px, 26px 26px, 130px 130px, 130px 130px;
-  background-position: -1px -1px;
-}
-
 /* ─── Research ────────────────────────────────────────────── */
 #research { background-color: var(--bg-dark); color: var(--light); }
 #research .section-title { color: var(--light); }
@@ -423,7 +349,7 @@ h2.section-title {
   flex-direction: column;
 }
 .research-item {
-  padding: 32px 0;
+  padding: 32px 0 32px 22px;
   border-top: 1px solid rgba(236,236,223,0.12);
   box-shadow: inset 0 0 0 transparent;
   transition: box-shadow 0.25s ease;
@@ -515,22 +441,9 @@ a.pub-item:hover .pub-title { color: var(--accent-bright); }
   border-top: 1px solid rgba(224,150,47,0.28);
   box-shadow: inset 2px 0 0 var(--accent-bright);
   padding: 24px 22px;
-  margin-bottom: 4px;
 }
 .pub-list .pub-featured + .pub-item { border-top: 1px solid rgba(236,236,223,0.1); }
 a.pub-featured:hover { padding-left: 22px; background: rgba(224,150,47,0.09); }
-.pub-flag {
-  display: inline-block;
-  font-family: var(--mono);
-  font-size: 0.66rem;
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--accent-bright);
-  margin-bottom: 8px;
-}
-.pub-flag::before { content: '['; }
-.pub-flag::after { content: ']'; }
 
 /* ─── CV / Contact ────────────────────────────────────────── */
 #cv { background-color: var(--bg); }
@@ -720,8 +633,6 @@ footer {
 }
 .pub-section:nth-child(even) { background-color: var(--paper); }
 
-.pub-section .section-label { margin-bottom: 12px; }
-
 .pub-section h2.section-title {
   font-size: clamp(1.8rem, 3vw, 2.5rem);
   line-height: 1.2;
@@ -883,9 +794,6 @@ footer {
   justify-content: center;
   padding: 80px 24px;
   background-color: var(--bg-dark);
-  background-image: radial-gradient(var(--grid-dark) 1px, transparent 1.4px);
-  background-size: 26px 26px;
-  background-position: -1px -1px;
 }
 .notfound-inner { max-width: 520px; }
 .notfound-code {
@@ -904,7 +812,7 @@ footer {
    canvas, print on white. The CV's canonical print artifact is the
    linked PDF, not this. */
 @media print {
-  nav, footer, #network-canvas, .hero-frame, .hero-index,
+  nav, footer, #network-canvas, .hero-frame,
   .hero-scroll-hint, .skip-link, .nav-toggle { display: none !important; }
   html, body { background: #fff !important; color: #000 !important; }
   section, .pub-section, #about, #experience, #cv, #news,
@@ -955,7 +863,6 @@ footer {
   #hero { min-height: 100dvh; }
   .hero-content { padding: calc(80px + env(safe-area-inset-top)) 24px 60px; }
   .hero-scroll-hint { left: 24px; }
-  .hero-index { display: none; }
   .hero-frame { inset: 16px; }
   .about-grid, .cv-inner { grid-template-columns: 1fr; gap: 40px; }
   .cv-link-item { flex-wrap: wrap; }
