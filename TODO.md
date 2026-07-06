@@ -27,8 +27,11 @@ on reveals + canvas, aria-hidden, single h1s) — don't regress it.
 ### Flagged, deferred (owner's call / blocked on real content)
 - [x] **(CRITICAL) Google Scholar link** — added 2026-07-06 to contact block,
       CV header, and JSON-LD `sameAs` (real URL, user 7G6P_c4AAAAJ). Fable's
-      re-review top pick. Still open: institutional profile / LinkedIn in
-      `sameAs` for further entity consolidation (need the URLs).
+      re-review top pick.
+- [x] **Entity consolidation** — `sameAs` now also lists the TSL institutional
+      profile (tsl.ac.uk/about/people/angus-bucknell, verified 200) and LinkedIn
+      (/in/ahbucknell/). LinkedIn returns HTTP 999 to curl (anti-bot), not a
+      dead link — fine in a browser.
 - [x] ~~Awards/funding section~~ — owner has none; deliberately NOT scaffolded.
 - [ ] **(MAJOR) Per-publication `ScholarlyArticle` JSON-LD** on publications.html
       (+ cv.html) — the "money page" has no structured data. Can build the
