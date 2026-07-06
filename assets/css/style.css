@@ -453,8 +453,7 @@ h2.section-title {
   cursor: default;
 }
 .pub-list .pub-item:last-child { border-bottom: 1px solid rgba(236,236,223,0.1); }
-a.pub-item { cursor: pointer; box-shadow: inset 0 0 0 transparent; transition: padding-left 0.22s ease, box-shadow 0.22s ease; }
-a.pub-item:hover { padding-left: 14px; box-shadow: inset 2px 0 0 var(--accent-bright); }
+a.pub-item { cursor: pointer; }
 .pub-title { font-family: var(--sans); font-size: 1.02rem; font-weight: 500; color: var(--light); margin-bottom: 6px; line-height: 1.5; transition: color 0.2s; }
 a.pub-item:hover .pub-title { color: var(--accent-bright); }
 .pub-meta { font-family: var(--mono); font-size: 0.74rem; color: var(--light-muted); font-weight: 400; }
@@ -481,7 +480,7 @@ a.pub-item:hover .pub-title { color: var(--accent-bright); }
   padding: 24px 22px;
 }
 .pub-list .pub-featured + .pub-item { border-top: 1px solid rgba(236,236,223,0.1); }
-a.pub-featured:hover { padding-left: 36px; background: rgba(224,150,47,0.09); }
+a.pub-featured:hover { background: rgba(224,150,47,0.09); }
 
 /* ─── CV / Contact ────────────────────────────────────────── */
 #contact { background-color: var(--bg); }
@@ -498,8 +497,6 @@ a.pub-featured:hover { padding-left: 36px; background: rgba(224,150,47,0.09); }
   border-top: 1px solid var(--border);
 }
 .contact-links a.contact-link-item:last-child { border-bottom: 1px solid var(--border); }
-.contact-link-item { transition: padding-left 0.2s ease; }
-a.contact-link-item:hover { padding-left: 8px; }
 .contact-link-item:hover .contact-link-label { color: var(--accent); }
 .contact-link-label { font-family: var(--mono); font-size: 0.78rem; font-weight: 500; letter-spacing: 0.02em; color: var(--ink-muted); transition: color 0.2s; }
 .contact-link-label::after { content: ':'; }
