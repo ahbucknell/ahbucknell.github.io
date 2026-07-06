@@ -379,6 +379,9 @@ h2.section-title {
 /* ─── Research ────────────────────────────────────────────── */
 #research { background-color: var(--bg-dark); color: var(--light); }
 #research .section-title { color: var(--light); }
+/* Lead-in / research-statement paragraph (homepage #research + research.html) */
+.research-lead { font-size: 1.125rem; line-height: 1.7; max-width: 62ch; margin-bottom: 44px; color: var(--ink-muted); }
+#research .research-lead { color: var(--light-muted); margin-top: -12px; }
 .research-list {
   display: flex;
   flex-direction: column;

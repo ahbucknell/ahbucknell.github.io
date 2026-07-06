@@ -29,11 +29,11 @@ Prefer `browser_snapshot` (accessibility tree) over screenshots — only screens
 ## File structure
 
 - **`index.html`** — homepage (hero, about, research, experience, publications preview, contact)
-- **`research.html`** — expanded research detail page with figures/citations; currently **unlinked from nav on purpose** (content needs a rewrite pass — see `TODO.md`)
+- **`research.html`** — expanded research detail page with figures/citations (content needs a rewrite pass — see `TODO.md`)
 - **`publications.html`** — full publications & conference output page
 - **`assets/css/style.css`** — all styles
 - **`assets/js/main.js`** — scroll-reveal observer + hero canvas animation
-- **`assets/js/nav.js`** — mobile nav toggle + theme-color meta swap on scroll
+- **`assets/js/nav.js`** — active-link highlight + mobile nav toggle + theme-color meta swap on scroll. **Nav + footer markup is inlined statically in every page** (no runtime fetch, so the site works with JS off); edit the nav/footer in all 4 HTML files when changing it.
 - **`images/headshot.jpeg`** — portrait photo used in the About section
 - **`images/`** — institution logos and research figures (not currently referenced by the site, kept for future use)
 

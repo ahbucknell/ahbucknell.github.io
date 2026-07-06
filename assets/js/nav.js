@@ -1,15 +1,7 @@
-(async function () {
+(function () {
+  // Nav + footer are inlined statically in every page (no runtime fetch) so the
+  // site still navigates with JS disabled or if this script fails to load.
   const navHost = document.querySelector('nav');
-  const footerHost = document.querySelector('footer');
-
-  await Promise.all([
-    navHost
-      ? fetch('assets/partials/nav.html').then(r => r.text()).then(html => { navHost.innerHTML = html; })
-      : Promise.resolve(),
-    footerHost
-      ? fetch('assets/partials/footer.html').then(r => r.text()).then(html => { footerHost.innerHTML = html; })
-      : Promise.resolve(),
-  ]);
 
   // Highlight the nav link matching the current page (anchors on index.html are never "active")
   if (navHost) {

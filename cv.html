@@ -4,14 +4,14 @@
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
         <meta name="theme-color" content="#eef0ec" />
-        <title>Sit — Lorem Ipsum</title>
+        <title>CV · Lorem Ipsum</title>
         <meta
             name="description"
             content="Curriculum vitae — Lorem Ipsum. Research experience, education, publications and conference output."
         />
         <link rel="canonical" href="https://www.ahbucknell.com/cv.html" />
         <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
-        <link rel="apple-touch-icon" href="images/headshot.jpeg" />
+        <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
         <meta property="og:type" content="profile" />
         <meta property="og:title" content="Curriculum Vitae — Lorem Ipsum" />
         <meta property="og:description" content="Research experience, education, publications and conference output." />
@@ -33,8 +33,31 @@
     </head>
     <body class="cv-page">
         <a href="#cv-header" class="skip-link">Skip to content</a>
-        <!-- NAV (markup injected from assets/partials/nav.html by nav.js) -->
-        <nav></nav>
+        <!-- NAV -->
+        <nav>
+            <a href="index.html" class="nav-name">Lorem Ipsum</a>
+            <ul class="nav-links">
+                <li><a href="index.html#about">About</a></li>
+                <li><a href="index.html#news">News</a></li>
+                <li><a href="research.html">Research</a></li>
+                <li><a href="index.html#experience">Experience</a></li>
+                <li><a href="publications.html">Publications</a></li>
+                <li class="nav-cv-wrap">
+                    <a href="cv.html" class="nav-cv" aria-haspopup="true">cv&nbsp;▾</a>
+                    <ul class="nav-cv-menu">
+                        <li><a href="cv.html">view&nbsp;(html)</a></li>
+                        <li>
+                            <a href="https://www.ahbucknell.com/curriculum-vitae/cv.pdf" target="_blank" rel="noopener noreferrer">download&nbsp;(pdf)&nbsp;↓</a>
+                        </li>
+                    </ul>
+                </li>
+            </ul>
+            <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </nav>
 
         <main>
         <!-- HEADER -->
@@ -370,8 +393,16 @@
 
         </main>
 
-        <!-- FOOTER (markup injected from assets/partials/footer.html by nav.js) -->
-        <footer></footer>
+        <!-- FOOTER -->
+        <footer>
+            <span class="footer-name">Lorem Ipsum</span>
+            <div class="footer-copy">
+                <div>Lorem Ipsum · Dolor Sit Amet · Consectetur, AD</div>
+                <div>Adipiscing elit through the
+                    <a href="https://gtr.ukri.org/projects?ref=BB/T008717/1" target="_blank" rel="noopener noreferrer">Tempor (incididunt grant IN/C0123456/7)</a>
+                </div>
+            </div>
+        </footer>
 
         <script src="assets/js/nav.js"></script>
     </body>

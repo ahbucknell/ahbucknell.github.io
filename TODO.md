@@ -1,5 +1,45 @@
 # TODO
 
+## Fable adversarial review (2026-07-06) — PI / fellowship-assessor POV
+
+Ran a Fable sub-agent as a skeptical fellowship panellist. Verdict: scaffolding
+is clean, accessible, professional; won't hurt the candidate but under-sells
+fundability. Credited the a11y work (skip links, :focus-visible, reduced-motion
+on reveals + canvas, aria-hidden, single h1s) — don't regress it.
+
+### Addressing now (green cluster)
+- [ ] **(1, MAJOR) Inline nav + footer into every page.** Currently injected
+      client-side by `fetch()` in `nav.js` → JS-off / failed-fetch = dead-end
+      page (no nav/footer), layout shift, weaker crawlable internal links. Also
+      the cause of the stale-partial hard-refresh pain in local dev. Highest-
+      leverage technical fix. Inline the partials statically; keep nav.js for
+      active-link highlight + mobile toggle + theme-color only.
+- [ ] **(2, MINOR) 404.html loads fonts render-blocking** — missed in the async
+      -font pass; mirror the preload+swap pattern from the other 4 pages.
+- [ ] **(3, MINOR) apple-touch-icon = 900×900 headshot** on all pages — heavy,
+      wrong aspect, iOS crops badly. Add a dedicated 180×180 PNG.
+- [ ] **(4, MINOR) Title-tag pattern inconsistent** — home "Name — Descriptor",
+      subpages invert to "Section — Name", and the name string drifts
+      ("Lorem Ipsum" vs "Lorem Dolor" on research.html:7). Lock one pattern now
+      (`Page · Full Name`) even while the name stays a placeholder.
+- [ ] **Scaffold research-statement / vision narrative** — lead paragraph atop
+      research.html + a 2–3 sentence version in the homepage `#research` intro.
+      (Structural scaffold now; real text later.)
+
+### Flagged, deferred (owner's call / blocked on real content)
+- [ ] **(CRITICAL) Google Scholar link** absent from contact, CV header, and
+      JSON-LD `sameAs` (has GitHub/ORCID/Bluesky only). 2-min add once the real
+      Scholar URL exists. Also consider institutional profile / LinkedIn in
+      `sameAs` for entity consolidation.
+- [x] ~~Awards/funding section~~ — owner has none; deliberately NOT scaffolded.
+- [ ] **(MAJOR) Per-publication `ScholarlyArticle` JSON-LD** on publications.html
+      (+ cv.html) — the "money page" has no structured data. Can build the
+      markup against existing DOIs even with lorem titles.
+- [ ] **CV "Invited talks" filed under Science communication** (`cv.html`
+      ~349) — Fable argues invited *research* talks are an esteem indicator,
+      belong under Conferences/Talks. Owner's call (depends what they are).
+- [ ] Software & data as first-class outputs; Teaching/Mentoring section.
+
 ## Design upgrade — Phases 1–4 (see PLAN.md). Reviewed in browser 2026-07-06.
 
 Browser review done (bundled Chromium via Playwright MCP) at desktop 1440 +
