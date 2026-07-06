@@ -4,7 +4,7 @@
 
 Browser review done (bundled Chromium via Playwright MCP) at desktop 1440 +
 mobile 390, all sections, 0 console errors. Owner then pulled back two Phase-1
-motifs — see "Revisions" in PLAN.md. Uncommitted; ready to commit.
+motifs — see "Revisions" in PLAN.md. Committed 2f32cb9.
 Preview: `python3 -m http.server 8000`.
 
 ### Phase 1 — Identity texture & typography  ✅ built
@@ -13,7 +13,8 @@ Preview: `python3 -m http.server 8000`.
 - [~] ~~Section numbering `[01 — …]`~~ — REMOVED 2026-07-06 (off-putting).
       Sections open directly on their `<h2>`.
 - [x] Figure-plate caption bar (`fig. 01`) under the headshot
-- [x] Hero specimen framing (corner registration ticks + mono index line)
+- [x] Hero specimen framing (corner registration ticks; mono index line
+      removed 2026-07-06)
 - [x] Canvas tuned calmer (80→55 nodes, slower drift, longer link radius)
 - [x] Dropped forced `min-height:100vh` on content sections (hero keeps it);
       body measure token (~65ch)
