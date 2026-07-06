@@ -25,10 +25,10 @@ on reveals + canvas, aria-hidden, single h1s) — don't regress it.
       for now, HTML comments mark them for real copy.
 
 ### Flagged, deferred (owner's call / blocked on real content)
-- [ ] **(CRITICAL) Google Scholar link** absent from contact, CV header, and
-      JSON-LD `sameAs` (has GitHub/ORCID/Bluesky only). 2-min add once the real
-      Scholar URL exists. Also consider institutional profile / LinkedIn in
-      `sameAs` for entity consolidation.
+- [x] **(CRITICAL) Google Scholar link** — added 2026-07-06 to contact block,
+      CV header, and JSON-LD `sameAs` (real URL, user 7G6P_c4AAAAJ). Fable's
+      re-review top pick. Still open: institutional profile / LinkedIn in
+      `sameAs` for further entity consolidation (need the URLs).
 - [x] ~~Awards/funding section~~ — owner has none; deliberately NOT scaffolded.
 - [ ] **(MAJOR) Per-publication `ScholarlyArticle` JSON-LD** on publications.html
       (+ cv.html) — the "money page" has no structured data. Can build the
