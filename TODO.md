@@ -42,9 +42,9 @@ Preview: `python3 -m http.server 8000`.
 ## Follow-ups / blocked on real content
 - [ ] Replace all lorem news items with real updates
 - [ ] research.html: swap 3 figure placeholders for real figures; rewrite copy
-- [ ] Confirm cv.pdf exists at the production URL used in nav/cv.html
-- [ ] Decide whether the homepage still needs the #cv contact section now that
-      the nav no longer links to it (footer + cv page cover contact)
+- [x] cv.pdf verified live (HTTP 200, application/pdf, ~70KB) 2026-07-06
+- [x] #cv contact section → renamed #contact 2026-07-06 (dbe301e). Kept the
+      section (nav CV dropdown now points at cv.html/pdf, not this anchor).
 
 ## SEO — done this pass
 - [x] `<h1>` on every page (cv name promoted to h1; research/publications get
@@ -54,20 +54,15 @@ Preview: `python3 -m http.server 8000`.
 - [x] Headshot: intrinsic `width`/`height`, `loading="lazy"`, `decoding="async"`
 
 ## SEO — deferred, no real copy needed (do when you get to it)
-- [ ] **(6) Fonts are render-blocking.** Google Fonts `<link rel="stylesheet">`
-      blocks first paint and pressures Largest Contentful Paint (LCP — the time
-      until the biggest above-the-fold element renders; a Core Web Vitals metric
-      Google uses for ranking). Fix by either:
-      (a) self-hosting the two woff2 families in `assets/fonts/` and dropping the
-          Google request entirely (best for privacy + speed), or
-      (b) loading the stylesheet async:
-          `<link rel="preload" as="style" href="…" onload="this.rel='stylesheet'">`
-          with a `<noscript>` fallback.
-      Preconnect + `display=swap` are already in place, so this is the last lever.
-- [ ] **(7) Dedicated OG share image.** Current cards reuse the 1:1 headshot;
-      link previews want ~1200×630. Make one card image (name + role + institution
-      on the specimen-label background) and point all `og:image`/`twitter:image`
-      at it. Also serve a resized headshot (~600px) instead of the 1456px original.
+- [x] **(6) Fonts render-blocking** — fixed 2026-07-06 via async load
+      (`rel=preload as=style` + `onload` swap + `<noscript>` fallback) on all
+      4 pages. Verified both families load/apply, 0 console errors.
+      Self-hosting woff2 remains a future max-privacy upgrade if wanted.
+- [~] **(7) OG share image / headshot.** Resized headshot DONE 2026-07-06
+      (1456px/1.98MB → 900px/146KB, q72; img width/height → 900). STILL TODO:
+      dedicated ~1200×630 OG card (name + role + institution on specimen
+      background) — blocked on real copy; og/twitter/apple-touch still reuse
+      the (now-smaller) 1:1 headshot for the interim.
 
 ## SEO — blocked on real content
 - [ ] **Real `<title>` tags** — biggest academic-SEO lever. People search your
@@ -83,8 +78,9 @@ Preview: `python3 -m http.server 8000`.
 - [ ] Consider per-publication `ScholarlyArticle`/`CreativeWork` structured data.
 
 ## Verify outside the repo
-- [ ] GitHub Pages: confirm apex `ahbucknell.com` 301-redirects to `www` and
-      HTTPS is enforced, so ranking signals don't split across hosts.
+- [x] GitHub Pages redirects verified 2026-07-06: apex `ahbucknell.com`
+      (http + https) and `http://www` all 301 → `https://www.ahbucknell.com/`.
+      HTTPS enforced, signals consolidated. No action needed.
 
 ## Deferred (discussed, not committed to)
 - [ ] "Code / Software" page — repos/tools with one-line descriptions

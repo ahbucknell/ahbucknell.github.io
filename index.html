@@ -51,9 +51,14 @@
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link
+            rel="preload"
+            as="style"
             href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
-            rel="stylesheet"
+            onload="this.onload=null;this.rel='stylesheet'"
         />
+        <noscript>
+            <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" />
+        </noscript>
         <link rel="stylesheet" href="assets/css/style.css" />
     </head>
     <body>
@@ -105,8 +110,8 @@
                             <img
                                 src="images/headshot.jpeg"
                                 alt="Portrait photograph"
-                                width="1456"
-                                height="1456"
+                                width="900"
+                                height="900"
                                 loading="lazy"
                                 decoding="async"
                             />
