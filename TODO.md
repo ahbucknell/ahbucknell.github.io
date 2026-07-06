@@ -33,13 +33,16 @@ on reveals + canvas, aria-hidden, single h1s) — don't regress it.
       (/in/ahbucknell/). LinkedIn returns HTTP 999 to curl (anti-bot), not a
       dead link — fine in a browser.
 - [x] ~~Awards/funding section~~ — owner has none; deliberately NOT scaffolded.
-- [ ] **(MAJOR) Per-publication `ScholarlyArticle` JSON-LD** on publications.html
-      (+ cv.html) — the "money page" has no structured data. Can build the
-      markup against existing DOIs even with lorem titles.
-- [ ] **CV "Invited talks" filed under Science communication** (`cv.html`
-      ~349) — Fable argues invited *research* talks are an esteem indicator,
-      belong under Conferences/Talks. Owner's call (depends what they are).
-- [ ] Software & data as first-class outputs; Teaching/Mentoring section.
+- [x] ~~Per-publication `ScholarlyArticle` JSON-LD~~ — DEPRIORITIZED 2026-07-06.
+      Low real-world value for a personal site: Google renders no rich results
+      for ScholarlyArticle in web search, and Google Scholar ignores JSON-LD
+      (reads `citation_*` meta tags off the publisher's canonical PDF, which we
+      don't host). Real clickable DOIs already capture the practical value.
+      Revisit only if a specific consumer needs it.
+- [x] ~~CV "Invited talks" placement~~ — N/A 2026-07-06: owner has no invited
+      talks yet. Revisit when the section has real content.
+- [ ] Software & data as first-class outputs; Teaching/Mentoring section
+      (blocked on real content).
 
 ## Design upgrade — Phases 1–4 (see PLAN.md). Reviewed in browser 2026-07-06.
 
@@ -118,7 +121,8 @@ Preview: `python3 -m http.server 8000`.
       `knowsAbout` (research topics), correct `sameAs`.
 - [ ] Once real: make the research/publications h1s visible (they're
       screen-reader-only now) or fold into a real page header.
-- [ ] Consider per-publication `ScholarlyArticle`/`CreativeWork` structured data.
+- [x] ~~Per-publication `ScholarlyArticle`/`CreativeWork` structured data~~ —
+      deprioritized (see Fable section above for rationale).
 
 ## Verify outside the repo
 - [x] GitHub Pages redirects verified 2026-07-06: apex `ahbucknell.com`
