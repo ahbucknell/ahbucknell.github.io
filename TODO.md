@@ -83,9 +83,18 @@ Preview: `python3 -m http.server 8000`.
 - [x] Canvas `aria-hidden`, portrait alt text
 - [x] Font loading reviewed — kept preconnect + display=swap (no self-host)
 
-## Follow-ups / blocked on real content
-- [ ] Replace all lorem news items with real updates
-- [ ] research.html: swap 3 figure placeholders for real figures; rewrite copy
+## Content port (real-content branch) — DONE 2026-07-06
+Ported all real content from `main` onto the new design (branch `real-content`,
+6838b58→ad81864). All 5 pages 0 lorem, 0 console errors. cv.html cross-validated
+against the live cv.pdf (papers, talks, DOIs, committee, sci-comm, education all
+match). AWAITING OWNER REVIEW before merge to main. Open sub-items:
+- [ ] research.html: 3 figures are still "Figure placeholder" — need real images
+- [ ] Review DRAFTED copy (I synthesised, not from main): homepage #research
+      lead + research.html Research overview statement. Make them yours.
+- [ ] News strip: seeded 2 items from real pubs — add recent talks/awards for
+      currency (it's the freshest-content section)
+- [ ] Confirm featured homepage pub: currently Tangerine (preprint). Swap to
+      Sanctuary (mBio, co-first) if preferred.
 - [x] cv.pdf verified live (HTTP 200, application/pdf, ~70KB) 2026-07-06
 - [x] #cv contact section → renamed #contact 2026-07-06 (dbe301e). Kept the
       section (nav CV dropdown now points at cv.html/pdf, not this anchor).
@@ -108,19 +117,18 @@ Preview: `python3 -m http.server 8000`.
       background) — blocked on real copy; og/twitter/apple-touch still reuse
       the (now-smaller) 1:1 headshot for the interim.
 
-## SEO — blocked on real content
-- [ ] **Real `<title>` tags** — biggest academic-SEO lever. People search your
-      NAME. Pattern: `Name — Role, Institution` (~50–60 chars); homepage leads
-      with the name. Currently lorem.
-- [ ] **Real meta `description`s** per page (currently lorem).
-- [x] **Descriptive nav + section titles** — done 2026-07-06 for Fable review
-      setup. Nav labels (About/News/Research/Experience/Publications) + all h2
-      section titles + the visually-hidden h1s are now real, generic, and
-      biology-free. Body copy, hero, `<title>`/meta still lorem (see below).
-- [ ] **Expand JSON-LD Person**: real `name`, `jobTitle`, `affiliation` (+ url),
-      `knowsAbout` (research topics), correct `sameAs`.
-- [ ] Once real: make the research/publications h1s visible (they're
-      screen-reader-only now) or fold into a real page header.
+## SEO — done via content port (2026-07-06, real-content branch)
+- [x] **Real `<title>` tags** — home "Angus Bucknell — PhD Candidate, TSL";
+      subpages "Research/Publications/CV · Angus Bucknell".
+- [x] **Real meta `description`s** per page.
+- [x] **Descriptive nav + section titles** — now the real characterful titles
+      from main (e.g. "What I'm working on now", "Decoding the mechanisms of
+      fungal invaders").
+- [x] **Expand JSON-LD Person** — real name, jobTitle (PhD Candidate),
+      affiliation (The Sainsbury Laboratory + url), knowsAbout, full sameAs.
+- [ ] Still open: make the research/publications visually-hidden h1s visible
+      or fold into a real page header (they now sit above visible h2s, so
+      low priority).
 - [x] ~~Per-publication `ScholarlyArticle`/`CreativeWork` structured data~~ —
       deprioritized (see Fable section above for rationale).
 
