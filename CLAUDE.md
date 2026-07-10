@@ -2,7 +2,7 @@
 
 ## What this is
 
-A static personal academic website (all body copy on this branch is placeholder Lorem ipsum), hosted on GitHub Pages at `www.ahbucknell.com` (CNAME configured). No build system, no package manager, no CI/CD — files are served directly by GitHub Pages.
+A static personal academic website for Angus Bucknell, hosted on GitHub Pages at `www.ahbucknell.com` (CNAME configured). No build system, no package manager, no CI/CD — files are served directly by GitHub Pages.
 
 ## Previewing locally
 
@@ -28,8 +28,8 @@ Prefer `browser_snapshot` (accessibility tree) over screenshots — only screens
 
 ## File structure
 
-- **`index.html`** — homepage (hero, about, research, experience, publications preview, contact)
-- **`research.html`** — expanded research detail page with figures/citations (content needs a rewrite pass — see `TODO.md`)
+- **`index.html`** — homepage (hero, about, news, experience, publications preview, contact)
+- **`research.html`** — expanded research detail page. **Currently ORPHANED** (noindex + nofollow, out of sitemap, zero inbound links) with old pre-brief content + placeholder figures. Awaiting a copy rewrite before re-integration — see the POST-DEPLOYMENT BACKLOG in `TODO.md`. Do not link to it until then.
 - **`publications.html`** — full publications & conference output page
 - **`assets/css/style.css`** — all styles
 - **`assets/js/main.js`** — scroll-reveal observer + hero canvas animation
@@ -41,16 +41,35 @@ Prefer `browser_snapshot` (accessibility tree) over screenshots — only screens
 
 Sections in DOM order (anchor nav is sticky, inserted between Hero and About):
 
+Background alternates every seam. **`#about` is the only light-bg content
+section** (deliberate, for emphasis); everything else is dark or paper.
+
 | Anchor | Background | Content |
 |--------|-----------|---------|
-| `#hero` | dark | Full-viewport hero with animated canvas + name/title/CTAs |
+| `#hero` | dark | Full-viewport hero with animated canvas + name/title + single primary CTA |
 | `<nav>` | light | Sticky nav (sticks once hero scrolls off) |
-| `#about` | light | Two-column: headshot + bio text with keyword tags |
-| `#research` | dark | Research list (no numbering) |
+| `#about` | light | Two-column: headshot + combined bio block (personal → affiliation → research paragraph → sci-comm) |
+| `#news` | dark | Dated news/updates strip |
 | `#experience` | paper | Timeline of research positions (degree info folded into matching entries, no separate Education section) |
-| `#publications` | dark | List of publications and pre-prints |
-| `#cv` | light | Two-column: intro text + contact links (email, GitHub, ORCID, Bluesky) |
+| `#publications` | dark | Publications & pre-prints list (first item is the featured card) |
+| `#contact` | paper | Two-column: intro text + contact links (email, GitHub, ORCID, Scholar, Bluesky) |
 | `<footer>` | dark | Name + affiliation + funding statement (linked to UKRI grant page) |
+
+The old `#research` "What I'm working on now" section was removed (its content
+moved to research.html; the bio's research paragraph replaces it here). Do not
+recreate it.
+
+## Cross-file sync traps
+
+Duplicated content — change one, change all, or it drifts:
+
+- **Publication list** lives in 4 places: `index.html` `#publications` (2-item
+  preview, first is the featured card), `publications.html` (full list +
+  abstracts), `cv.html` reference list, and `research.html` `#references`
+  (orphaned — sync when it's re-wired).
+- **Conference/talk list** in 2: `publications.html` + `cv.html`.
+- **Name / role / affiliation** in every `<title>`, the OG/Twitter tags,
+  JSON-LD, the nav name, the footer, `cv.html` header, and the hero.
 
 ## Hero animation
 

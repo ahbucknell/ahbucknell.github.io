@@ -353,28 +353,31 @@ h2.section-title {
 }
 .tag::before { content: '— '; color: var(--accent); }
 
-/* ─── News / Updates ──────────────────────────────────────── */
-#news { background-color: var(--bg); }
+/* ─── News / Updates (dark) ───────────────────────────────── */
+/* Dark section: sits between About (light) and Experience (paper) so both
+   seams are a clean tone change. Mirrors the #publications dark treatment. */
+#news { background-color: var(--bg-dark); color: var(--light); }
+#news .section-title { color: var(--light); }
 .news-list { display: flex; flex-direction: column; }
 .news-item {
   display: grid;
   grid-template-columns: 130px 1fr;
   gap: 24px;
   padding: 22px 0;
-  border-top: 1px solid var(--border);
+  border-top: 1px solid rgba(236,236,223,0.1);
   align-items: baseline;
 }
-.news-list .news-item:last-child { border-bottom: 1px solid var(--border); }
+.news-list .news-item:last-child { border-bottom: 1px solid rgba(236,236,223,0.1); }
 .news-date {
   font-family: var(--mono);
   font-size: 0.76rem;
   font-weight: 500;
-  color: var(--accent);
+  color: var(--accent-bright);
   letter-spacing: 0.02em;
 }
-.news-body { font-size: 0.98rem; color: var(--ink-muted); max-width: var(--measure); }
-.news-body a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--border); transition: text-decoration-color 0.15s, color 0.15s; }
-.news-body a:hover { color: var(--accent); text-decoration-color: var(--accent); }
+.news-body { font-size: 0.98rem; color: var(--light-muted); max-width: var(--measure); }
+.news-body a { color: var(--light); text-decoration: underline; text-decoration-color: rgba(236,236,223,0.3); transition: text-decoration-color 0.15s, color 0.15s; }
+.news-body a:hover { color: var(--accent-bright); text-decoration-color: var(--accent-bright); }
 
 /* ─── Research ────────────────────────────────────────────── */
 #research { background-color: var(--bg-dark); color: var(--light); }
@@ -483,7 +486,7 @@ a.pub-item:hover .pub-title { color: var(--accent-bright); }
 a.pub-featured:hover { background: rgba(224,150,47,0.09); }
 
 /* ─── CV / Contact ────────────────────────────────────────── */
-#contact { background-color: var(--bg); }
+#contact { background-color: var(--paper); }
 .contact-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
 .contact-text h2 { margin-bottom: 20px; }
 .contact-text p { font-size: 1rem; color: var(--ink-muted); font-weight: 400; margin-bottom: 32px; }
