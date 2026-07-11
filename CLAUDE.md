@@ -79,5 +79,5 @@ The hero canvas (`#network-canvas`) runs an abstract particle-network animation 
 
 - All external links use `target="_blank" rel="noopener noreferrer"`.
 - Publication items (`a.pub-item`) are full-row anchor links to DOIs.
-- `*` in author lists denotes co-first authorship; noted by `.pub-note` above the list.
+- `*` in author lists denotes co-authorship; noted by `.pub-note` above the list.
 - Scroll-reveal uses `.reveal` + `.reveal-delay-{1–5}` classes with an `IntersectionObserver`.
