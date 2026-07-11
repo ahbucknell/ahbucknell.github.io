@@ -3,3 +3,6 @@ TODO.md
 
 # macOS
 .DS_Store
+
+# Playwright MCP snapshot artifacts
+.playwright-mcp/
