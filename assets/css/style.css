@@ -375,7 +375,7 @@ h2.section-title {
   color: var(--accent-bright);
   letter-spacing: 0.02em;
 }
-.news-body { font-size: 0.98rem; color: var(--light-muted); max-width: var(--measure); }
+.news-body { font-size: 0.98rem; color: var(--light-muted); }
 .news-body a { color: var(--light); text-decoration: underline; text-decoration-color: rgba(236,236,223,0.3); transition: text-decoration-color 0.15s, color 0.15s; }
 .news-body a:hover { color: var(--accent-bright); text-decoration-color: var(--accent-bright); }
 
