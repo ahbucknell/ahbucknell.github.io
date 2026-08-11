@@ -8,16 +8,9 @@ A static personal academic website for Angus Bucknell, hosted on GitHub Pages at
 
 - Run via `python3 -m http.server 8000 &` and bump if already in use.
 - Keep it running across the session; don't restart unless it died.
-- Never open via file:// this is forbidden by Playwright MCP.
 - Kill the process at session end or on request.
-
-### Browser checks
-- When checking/previewing, use the Playwright MCP instead of taking screenshots.
-- Do this when checking CSS/layout changes, console errors, interactive elements.
-- Always validate a final render before marking a task as done.
-
-Prefer `browser_snapshot` (accessibility tree) over screenshots — only screenshot for actual visual/pixel checks. Check each page individually, don't assume shared layout.
-
+- Do **not** use Playwright/browser automation to verify changes — verify by
+  reading the HTML/CSS. The user previews in their own browser.
 
 ## Design
 
@@ -29,7 +22,7 @@ Prefer `browser_snapshot` (accessibility tree) over screenshots — only screens
 ## File structure
 
 - **`index.html`** — homepage (hero, about, news, experience, publications preview, contact)
-- **`research.html`** — expanded research detail page. **Currently ORPHANED** (noindex + nofollow, out of sitemap, zero inbound links) with old pre-brief content + placeholder figures. Awaiting a copy rewrite before re-integration — see the POST-DEPLOYMENT BACKLOG in `TODO.md`. Do not link to it until then.
+- **`research.html`** — expanded research detail page. Copy is written and on-brief (three topics: Binder Design incl. immune-engineering · Effector Structure · Starships). **Still ORPHANED** (noindex + nofollow, out of sitemap, zero inbound links) pending two things: real figures to replace the three placeholders, and the re-integration step (drop noindex, add to sitemap, wire nav links in all 4 HTML files). Do not link to it until re-integrated.
 - **`publications.html`** — full publications & conference output page
 - **`assets/css/style.css`** — all styles
 - **`assets/js/main.js`** — scroll-reveal observer + hero canvas animation

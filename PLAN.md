@@ -25,10 +25,13 @@ activity (news), and research depth matter more than flash.
 - **Grid-paper texture and `[01 — ]` section numbering were tried and removed**
   (too busy / off-putting). If reaching for background texture or catalogue
   numbering again, this was already rejected once.
-- **research.html is orphaned** (noindex, out of sitemap, no inbound links)
-  pending a copy rewrite + real figures. The homepage `#research` section was
-  deleted; the bio's research paragraph carries that content on the index. See
-  the POST-DEPLOYMENT BACKLOG in `TODO.md` for the re-integration steps.
+- **research.html copy is written** (three topics: Binder Design incl.
+  immune-engineering · Effector Structure · Starships) but the page is **still
+  orphaned** (noindex, out of sitemap, no inbound links) pending real figures
+  for the three placeholders + the re-integration step (drop noindex, add to
+  sitemap, wire nav links in all 4 HTML files). The homepage `#research`
+  section was deleted; the bio's research paragraph carries that content on
+  the index.
 - Nav + footer are **inlined statically in every HTML file** (no runtime fetch)
   so the site works with JS off — edit all files together.
 
