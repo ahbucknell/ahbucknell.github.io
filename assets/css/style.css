@@ -176,7 +176,8 @@ nav {
 /* ─── Hero ────────────────────────────────────────────────── */
 #hero {
   position: relative;
-  min-height: 100vh;
+  min-height: 100vh;   /* fallback for browsers without dvh */
+  min-height: 100dvh;  /* visible area, so Safari's toolbars don't push the bottom off-screen */
   display: flex;
   align-items: center;
   overflow: hidden;
@@ -845,6 +846,7 @@ footer {
 /* ─── 404 page ────────────────────────────────────────────── */
 .notfound {
   min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -926,7 +928,6 @@ footer {
   .nav-cv-menu a { padding: 12px 0 12px 16px; color: var(--ink-muted); }
   .nav-cv-menu a:hover { background: none; color: var(--accent); }
   .news-item { grid-template-columns: 1fr; gap: 4px; }
-  #hero { min-height: 100dvh; }
   .hero-content { padding: calc(80px + env(safe-area-inset-top)) 24px 60px; }
   .hero-scroll-hint { left: 24px; }
   .hero-frame { inset: 16px; }
