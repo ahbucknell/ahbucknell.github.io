@@ -220,6 +220,10 @@ nav {
   position: relative;
   z-index: 2;
   padding: 120px 80px 80px;
+  /* Shrink the vertical padding on short screens (landscape foldables, small
+     laptops) so the hero fits the screen instead of growing past it.
+     Unchanged at 860px tall and up. */
+  padding: clamp(56px, 14dvh, 120px) 80px clamp(56px, 9.3dvh, 80px);
   max-width: 900px;
 }
 .hero-eyebrow {
