@@ -36,7 +36,7 @@
 
 - Script lives at `assets/js/fold-hero.js`, loaded from `index.html` before `main.js`. It replaced the old particle-network canvas (`#network-canvas`), whose code was removed from `main.js`.
 - Canvas is `<canvas id="fold-hero">` in `index.html` `#hero`. Styles and colours are in `style.css` under "Hero".
-- Site colours for the dark hero: `--hero-ink: #3a3c3c`, `--hero-accent: #8a5a1c`. Phone: centred, `opacity: 0.55`. 900px and up: `--hero-x: 0.72`, `opacity: 0.4` (it overlaps the text column, so it is kept as a faint texture). These were picked by reading the CSS, not by eye, so they are the first thing to check.
+- Site colours for the dark hero: `--hero-ink: #3a3c3c`, `--hero-accent: #8a5a1c`. Phone: centred, `opacity: 0.55`. 861px and up (the site's desktop breakpoint): `--hero-x: 0.72`, `opacity: 0.4` (it overlaps the text column, so it is kept as a faint texture). These were picked by reading the CSS, not by eye, so they are the first thing to check.
 - `demo.html` loads the site script directly, so there is one copy. It still uses its own pale demo palette.
 - `dev/` is excluded from the published site by `_config.yml`.
 - Run the harness from the repo root: `node dev/fold-hero/test.mjs` (needs Playwright installed; dev-only).

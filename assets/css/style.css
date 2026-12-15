@@ -196,7 +196,7 @@ nav {
   --hero-y: 0.5;
   opacity: 0.55;            /* phone: the fold sits behind the text, keep it faint */
 }
-@media (min-width: 900px) {
+@media (min-width: 861px) {   /* matches the site's desktop layout breakpoint (max-width: 860px) */
   #fold-hero { --hero-x: 0.72; opacity: 0.4; }   /* overlaps the text column: texture, not figure */
 }
 /* Specimen-sheet framing: registration crosshairs at the hero corners */
