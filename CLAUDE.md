@@ -25,7 +25,9 @@ A static personal academic website for Angus Bucknell, hosted on GitHub Pages at
 - **`research.html`** — expanded research detail page. Copy is written and on-brief (three topics: Binder Design incl. immune-engineering · Effector Structure · Starships). **Still ORPHANED** (noindex + nofollow, out of sitemap, zero inbound links) pending two things: real figures to replace the three placeholders, and the re-integration step (drop noindex, add to sitemap, wire nav links in all 4 HTML files). Do not link to it until re-integrated.
 - **`publications.html`** — full publications & conference output page
 - **`assets/css/style.css`** — all styles
-- **`assets/js/main.js`** — scroll-reveal observer + hero canvas animation
+- **`assets/js/main.js`** — scroll-reveal observer
+- **`assets/js/fold-hero.js`** — hero canvas: folding bead-chain animation (self-contained, no deps)
+- **`dev/fold-hero/`** — demo page (`demo.html#dev` = tuning sliders), acceptance harness (`node dev/fold-hero/test.mjs`, needs Playwright) and `REVIEW.md` open questions. Excluded from the published site via `_config.yml`.
 - **`assets/js/nav.js`** — active-link highlight + mobile nav toggle + theme-color meta swap on scroll. **Nav + footer markup is inlined statically in every page** (no runtime fetch, so the site works with JS off); edit the nav/footer in all 4 HTML files when changing it.
 - **`images/headshot.jpeg`** — portrait photo used in the About section
 - **`images/`** — institution logos and research figures (not currently referenced by the site, kept for future use)
@@ -66,7 +68,9 @@ Duplicated content — change one, change all, or it drifts:
 
 ## Hero animation
 
-The hero canvas (`#network-canvas`) runs an abstract particle-network animation — drifting nodes (hub + regular) connected by proximity edges. Defined in `assets/js/main.js` as a self-invoking `draw()` loop using `requestAnimationFrame`.
+The hero canvas (`#fold-hero`) runs a toy 2D bead chain that collapses from an extended coil into a fixed compact fold (deterministic sequence, same shape every load); a fine pointer pushes it and it recovers. Defined in `assets/js/fold-hero.js`; its header comment says what is safe to tune. Colours/position come from CSS custom properties on `#fold-hero` in `style.css` (`--hero-ink`, `--hero-accent`, `--hero-x`, `--hero-y`). It pauses off-screen and in hidden tabs, draws one static frame under reduced motion, and drops to a static frame if the device misses frame budget.
+
+After changing `fold-hero.js`, run `node dev/fold-hero/test.mjs` (must exit 0). Never loosen its thresholds. This harness is the one sanctioned headless-browser use; still don't use Playwright to check site pages.
 
 ## Conventions
 

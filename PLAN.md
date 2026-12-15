@@ -12,8 +12,10 @@ activity (news), and research depth matter more than flash.
 - **Technical / Specimen-label** identity: ochre accent + near-black ink + mono
   bracket `[tag]` labels. Distinctive but professional — motifs stay quiet and
   body text stays highly readable. When in doubt, err conservative.
-- **Hero particle-network canvas stays** (owner preference) — polished, not
-  replaced: calmer density, slower drift, specimen-sheet corner ticks.
+- **Hero canvas is the folding chain** (`assets/js/fold-hero.js`, Dec 2026),
+  replacing the earlier particle network. Ambient, not a screensaver: faint,
+  slow, one gesture, specimen-sheet corner ticks kept. Brief, harness and
+  open questions in `dev/fold-hero/`.
 - Positioning leads on **structural bioinformatics + experimental biology**;
   protein design is a pillar but does not lead. Same weighting everywhere.
 

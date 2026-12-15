@@ -182,12 +182,22 @@ nav {
   overflow: hidden;
   background-color: var(--bg-dark);
 }
-#network-canvas {
+/* Folding-chain canvas (assets/js/fold-hero.js). Colours are read off the
+   element; keep them opaque and fade with opacity, or the ribbon joins show. */
+#fold-hero {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  opacity: 0.6;
+  pointer-events: none;
+  --hero-ink: #3a3c3c;
+  --hero-accent: #8a5a1c;
+  --hero-x: 0.5;
+  --hero-y: 0.5;
+  opacity: 0.55;            /* phone: the fold sits behind the text, keep it faint */
+}
+@media (min-width: 900px) {
+  #fold-hero { --hero-x: 0.72; opacity: 0.9; }   /* fold clears the text column */
 }
 /* Specimen-sheet framing: registration crosshairs at the hero corners */
 .hero-frame { position: absolute; inset: 28px; z-index: 2; pointer-events: none; }
@@ -858,7 +868,7 @@ footer {
    canvas, print on white. The CV's canonical print artifact is the
    linked PDF, not this. */
 @media print {
-  nav, footer, #network-canvas, .hero-frame,
+  nav, footer, #fold-hero, .hero-frame,
   .hero-scroll-hint, .skip-link, .nav-toggle { display: none !important; }
   html, body { background: #fff !important; color: #000 !important; }
   section, .pub-section, #about, #experience, #contact, #news,
