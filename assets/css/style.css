@@ -197,7 +197,7 @@ nav {
   opacity: 0.55;            /* phone: the fold sits behind the text, keep it faint */
 }
 @media (min-width: 900px) {
-  #fold-hero { --hero-x: 0.72; opacity: 0.9; }   /* fold clears the text column */
+  #fold-hero { --hero-x: 0.72; opacity: 0.4; }   /* overlaps the text column: texture, not figure */
 }
 /* Specimen-sheet framing: registration crosshairs at the hero corners */
 .hero-frame { position: absolute; inset: 28px; z-index: 2; pointer-events: none; }
