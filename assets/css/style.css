@@ -18,7 +18,13 @@
 
 /* ─── Reset ───────────────────────────────────────────────── */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; background: var(--bg-dark); }
+html {
+  scroll-behavior: smooth;
+  background: var(--bg-dark);
+  /* Stop iOS Safari inflating some text blocks on wide/landscape screens; pinch-zoom still works */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
 body {
   font-family: var(--sans);
   background: var(--bg);
