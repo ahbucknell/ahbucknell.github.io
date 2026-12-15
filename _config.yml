@@ -1,2 +1,5 @@
+# GitHub Pages (Jekyll) config. Only used to keep working files off the live site.
 exclude:
   - dev
+  - CLAUDE.md
+  - PLAN.md
