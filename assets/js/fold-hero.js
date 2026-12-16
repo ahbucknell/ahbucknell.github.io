@@ -8,7 +8,8 @@
  * slow creep. Beads of type A in the fixed
  * sequence SEQ attract each other, which drives the collapse. Once nothing
  * moves, the physics sleeps, and a slow, tiny affine wobble at draw time keeps
- * the settled shape from freezing dead. The pointer pushes beads away.
+ * the settled shape from freezing dead. The pointer pushes beads away,
+ * and scrolling gives the chain a small bending kick ("jiggle").
  *
  * WHAT IT IS NOT: a simulation of a protein, or of anything real. No units, no
  * temperature, no solvent, no energy function worth the name. A and B are just
@@ -50,13 +51,14 @@
     reach: 7,     // pointer radius, in bond lengths.
     size: 0.6,    // rough diameter of the settled fold, as a fraction of the shorter edge.
     width: 0.3,   // ribbon width, in bond lengths.
-    breathe: 1    // idle wobble amount. 0 = dead still.
+    breathe: 1,   // idle wobble amount. 0 = dead still.
+    jiggle: 0.02  // how hard scrolling shakes the fold. 0 = off.
   };
   var SEQ = 'AABAABBAAABABBAABAAABBABAABBAAABAABABBAAABBAABAAABABBAABAABBAAAB';
   var HZ = 120, STEP = 1000 / HZ, CAP = 0.12;
 
   var S = c._fold = { P: P, hz: HZ, v: 0, zz: false, still: false, n: 0, s: 1 };
-  var n = 0, x, y, ox, oy, fx, fy, X, Y, A, nb, s = 1, w = 0, h = 0, cx, cy, ink, accent;
+  var n = 0, x, y, ox, oy, fx, fy, X, Y, A, nb, JX, JY, jig = 0, s = 1, w = 0, h = 0, cx, cy, ink, accent;
   var heat = 0, mx = 0, my = 0, calm = 0, age = 0, clock = 0, acc = 0, last = 0, raf = 0, tick = 0;
   var seen = !window.IntersectionObserver, T = [], sum = 0;
 
@@ -81,6 +83,12 @@
     fx = new Float64Array(n); fy = new Float64Array(n);
     X = S.X = new Float64Array(n); Y = S.Y = new Float64Array(n);
     nb = new Uint16Array(n * 40);
+    // Scroll-kick pattern: varies along the chain and averages to zero, so a
+    // scroll bends the fold instead of shoving it off-centre.
+    JX = new Float64Array(n); JY = new Float64Array(n);
+    for (u = v = i = 0; i < n; i++) { u += JX[i] = 0.5 * Math.cos(i * 0.29 + 1); v += JY[i] = Math.sin(i * 0.45); }
+    for (i = 0; i < n; i++) { JX[i] -= u / n; JY[i] -= v / n; }
+    u = v = 0;
     for (A = [], i = 0; i < n; i++) if (SEQ.charAt(i % SEQ.length) === 'A') A.push(i);
     // Pick the swing so the coil spans most of the long edge.
     for (k = 0; k < 20; k++) { a = (lo + hi) / 2; if (coil(a) > span) lo = a; else hi = a; }
@@ -89,14 +97,15 @@
       a = x[i] - u; k = y[i] - v;
       ox[i] = x[i] = tall ? k : a; oy[i] = y[i] = tall ? a : k;
     }
-    S.n = n; S.zz = false; S.v = 0; calm = heat = age = 0;
+    S.n = n; S.zz = false; S.v = 0; calm = heat = age = jig = 0;
   }
 
   function step() {
     var i, j, a, b, k, m, dx, dy, d, f, u = 0, v = 0, na = A.length, core = P.core, r2;
     for (i = 0; i < n; i++) { u += x[i]; v += y[i]; }
     u *= -2e-4 / n; v *= -2e-4 / n; // weak pull of the centroid back to centre
-    for (i = 0; i < n; i++) { fx[i] = u; fy[i] = v; }
+    for (i = 0; i < n; i++) { fx[i] = u + jig * JX[i]; fy[i] = v + jig * JY[i]; }
+    jig *= 0.8; // a scroll kick lasts a few steps
     // A-A attraction
     for (a = 0; a < na; a++) for (i = A[a], b = a + 1; b < na; b++) {
       j = A[b]; dx = x[j] - x[i]; dy = y[j] - y[i];
@@ -161,7 +170,7 @@
     }
     S.v = Math.sqrt(d);
     // sleep once nothing has moved for half a second
-    if (S.v < 4e-4 && heat <= 0.01) { if (++calm > 60) S.zz = true; } else calm = 0;
+    if (S.v < 4e-4 && heat <= 0.01 && Math.abs(jig) < 1e-5) { if (++calm > 60) S.zz = true; } else calm = 0;
   }
 
   function draw(t) {
@@ -253,6 +262,17 @@
   }).observe(c);
   document.addEventListener('visibilitychange', run);
   run();
+
+  // Scroll jiggle, all devices. Scrolling down makes the fold lag, like jelly.
+  // Passive and never cancels anything, so scrolling itself is untouched.
+  var sy = window.pageYOffset;
+  addEventListener('scroll', function () {
+    var d = window.pageYOffset - sy;
+    sy = window.pageYOffset;
+    if (!seen || !P.jiggle || !d) return;
+    jig = Math.max(-0.03, Math.min(0.03, jig + d / s * P.jiggle));
+    S.zz = false; calm = 0; age = Math.min(age, (P.cool - 1) * HZ);
+  }, { passive: true });
 
   // Pointer tier: fine pointers only. On touch, scroll wins and this stays off.
   if (!mq('(pointer: coarse)').matches) addEventListener('pointermove', function (e) {

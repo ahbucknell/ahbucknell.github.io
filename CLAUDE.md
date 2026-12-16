@@ -68,7 +68,7 @@ Duplicated content — change one, change all, or it drifts:
 
 ## Hero animation
 
-The hero canvas (`#fold-hero`) runs a toy 2D bead chain that collapses from an extended coil into a fixed compact fold (deterministic sequence, same shape every load); a fine pointer pushes it and it recovers. Defined in `assets/js/fold-hero.js`; its header comment says what is safe to tune. Colours/position come from CSS custom properties on `#fold-hero` in `style.css` (`--hero-ink`, `--hero-accent`, `--hero-x`, `--hero-y`). It pauses off-screen and in hidden tabs, draws one static frame under reduced motion, and drops to a static frame if the device misses frame budget.
+The hero canvas (`#fold-hero`) runs a toy 2D bead chain that collapses from an extended coil into a fixed compact fold (deterministic sequence, same shape every load); a fine pointer pushes it and it recovers, and scrolling (any device) gives it a zero-mean bending kick so it jiggles in place. Defined in `assets/js/fold-hero.js`; its header comment says what is safe to tune. Colours/position come from CSS custom properties on `#fold-hero` in `style.css` (`--hero-ink`, `--hero-accent`, `--hero-x`, `--hero-y`). It pauses off-screen and in hidden tabs, draws one static frame under reduced motion, and drops to a static frame if the device misses frame budget.
 
 After changing `fold-hero.js`, run `node dev/fold-hero/test.mjs` (must exit 0). Never loosen its thresholds. This harness is the one sanctioned headless-browser use; still don't use Playwright to check site pages.
 

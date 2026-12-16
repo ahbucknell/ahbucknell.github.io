@@ -196,6 +196,36 @@ await check(4, 'Recovers', async () => {
   await desk.ctx.close();
 });
 
+// --- 10. Scroll jiggle (added with the scroll feature) -----------------------
+// Scrolling must wake the fold, bend it without crossings, let it settle within
+// the same limit as a pointer sweep, and leave it roughly where it was.
+for (const [label, opts] of [['desktop 1280x720', {}], ['phone 390x700', { viewport: { width: 390, height: 700 }, isMobile: true, hasTouch: true }]]) {
+  await check(10, `Scroll jiggle (${label})`, async () => {
+    const { ctx, page } = await open(opts);
+    await page.waitForFunction(() => document.getElementById('fold-hero')._fold.zz, null, { timeout: 20000 });
+    const mid = () => state(page, () => {
+      const S = document.getElementById('fold-hero')._fold, avg = (a) => a.reduce((p, q) => p + q, 0) / a.length;
+      return [avg(S.X), avg(S.Y), S.s];
+    });
+    const m0 = await mid();
+    const f0 = await state(page, () => window.__m.frames.length);
+    // A brisk scroll down and back up, staying within the hero.
+    for (const dy of [40, 40, 40, 40, -40, -40, -40, -40]) { await state(page, `scrollBy(0, ${dy})`); await sleep(30); }
+    const tEnd = await state(page, () => performance.now());
+    await sleep(5000);
+    const frames = (await state(page, () => window.__m.frames)).slice(f0);
+    const m1 = await mid();
+    const hits = frames.reduce((a, f) => a + f.hits, 0);
+    const peak = Math.max(0, ...frames.map((f) => f.v));
+    const la = lastAbove(frames, tEnd, Infinity);
+    const took = la < 0 ? 0 : la - tEnd;
+    const drift = Math.hypot(m1[0] - m0[0], m1[1] - m0[1]) / m0[2]; // in bond lengths
+    report(10, `Scroll jiggle (${label})`, peak >= V_THRESH && hits === 0 && took < RECOVER_MS && drift < 2,
+      `scroll kicked it to ${peak.toFixed(0)}px/s; ${hits} crossings over ${frames.length} frames; back under ${V_THRESH}px/s ${(took / 1000).toFixed(2)}s after scrolling stopped (limit ${RECOVER_MS / 1000}s); centre drifted ${drift.toFixed(2)} bond lengths (limit 2)`);
+    await ctx.close();
+  });
+}
+
 // --- 5. Frame budget --------------------------------------------------------
 await check(5, 'Frame budget', async () => {
   const { ctx, page } = await open({}, 4);
